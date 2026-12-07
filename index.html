@@ -1,299 +1,611 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://avatars.githubusercontent.com https://cdn.jsdelivr.net; connect-src 'self' https://api.github.com;">
-  <title>Md. Yeasin Hasan Sunny — Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://codeforces.com;">
+  <title>Md. Yeasin Hasan Sunny | Developer</title>
+  <meta name="description" content="Md. Yeasin Hasan Sunny: CSE undergrad at United International University, front-end developer, competitive programmer and C/Java instructor in Dhaka, Bangladesh.">
+  <meta name="theme-color" content="#0E131F">
+  <meta property="og:title" content="Md. Yeasin Hasan Sunny | Developer">
+  <meta property="og:description" content="Front-end developer, competitive programmer and C/Java instructor. CSE @ UIU.">
+  <meta property="og:image" content="https://im-ajax.github.io/Yeasin-Hasan-Sunny-Portfolio/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E131F'/%3E%3Cpath d='M8 11l6 5-6 5' stroke='%23F4B860' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%2382AAFF' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Martian+Mono:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="./assets/portrait.webp" type="image/webp">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./theme.js"></script>
 </head>
 <body>
-  <header class="header">
-    <nav class="nav container">
-      <a href="#" class="logo">&lt;SUNNY.SYS /&gt;</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Boot sequence: shown once per session, removed by fx.js (CSS fails safe after 4s) -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <p class="boot-brand"><span class="t-str">sunny</span><span class="t-cm">@</span><span class="t-fn">uiu</span></p>
+      <ol class="boot-log" id="boot-log"></ol>
+      <div class="boot-bar"><span id="boot-bar"></span></div>
+    </div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand" aria-label="Back to top">
+        <span class="brand-user">sunny</span><span class="brand-at">@</span><span class="brand-host">uiu</span><span class="brand-path">:~</span><span class="brand-caret" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="Sections">
+        <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-list">
+          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>Menu
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#about">about/</a></li>
+          <li><a href="#journey">journey/</a></li>
+          <li><a href="#projects">projects/</a></li>
+          <li><a href="#github">github/</a></li>
+          <li><a href="#skills">skills/</a></li>
+          <li><a href="#contact">contact/</a></li>
+        </ul>
+      </nav>
+      <button class="kbar-btn" id="kbar-btn" type="button" aria-label="Open command palette">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <span class="kbar-label">Search</span>
+        <kbd class="kbar-key" id="kbar-key">Ctrl K</kbd>
+      </button>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to light theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="cyber-grid"></div>
-      <div class="neon-orb orb-1"></div>
-      <div class="neon-orb orb-2"></div>
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-blob blob-a" aria-hidden="true"></div>
+      <div class="hero-blob blob-b" aria-hidden="true"></div>
 
-      <div class="container hero-content">
-        <div class="hero-text">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            SYSTEM ONLINE // AVAILABLE FOR COLLABORATIONS
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="status" data-reveal><span class="pulse" aria-hidden="true"></span>Open to internships and collaborations</p>
+          <h1 class="name" aria-label="Md. Yeasin Hasan Sunny">
+            <span class="name-line" data-scramble aria-hidden="true">Md. Yeasin</span>
+            <span class="name-line" data-scramble aria-hidden="true">Hasan Sunny</span>
+          </h1>
+          <p class="typed-line" data-reveal>
+            <span class="t-cm">&gt;</span> I build
+            <span class="typed" id="typed" data-words="responsive front-ends|algorithms in C and Java|gadgets with ESP32|clean, accessible UIs|things people enjoy using">responsive front-ends</span><span class="typed-caret" aria-hidden="true"></span>
+          </p>
+          <p class="lede" data-reveal>
+            CSE undergrad at United International University. I ship web apps, grind problems on Codeforces,
+            and teach C and Java to people writing their first loops.
+          </p>
+          <div class="hero-actions" data-reveal>
+            <a class="btn btn-solid" data-magnetic href="#projects">
+              <span>See my projects</span>
+            </a>
+            <a class="btn btn-ghost" data-magnetic href="#contact"><span>Get in touch</span></a>
+            <a class="btn btn-ghost hidden" data-magnetic id="cv-btn" href="./cv.pdf" target="_blank" rel="noopener"><span>Download CV</span></a>
           </div>
-          <p class="hero-greeting">&gt; Hello, I'm</p>
-          <h1 data-text="Md. Yeasin Hasan Sunny">Md. Yeasin Hasan Sunny</h1>
-          <p class="hero-role">Student · Developer · Problem Solver</p>
-          <p class="hero-bio">"Never learnt to get stuck. Fought, conquered and achieved."</p>
-          <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">Explore Work</a>
-            <a href="https://github.com/im-ajax" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Node</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-number" id="stat-repos">18</span>
-              <span class="stat-label">Repositories</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-number" id="stat-followers">10</span>
-              <span class="stat-label">Followers</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-number">UIU</span>
-              <span class="stat-label">University</span>
-            </div>
-          </div>
+          <ul class="hero-meta" data-reveal>
+            <li><span class="t-cm">loc</span> Dhaka, BD</li>
+            <li><span class="t-cm">time</span> <span class="clock" data-clock>--:--</span></li>
+            <li><span class="t-cm">repos</span> <span class="live-num" data-stat="repos">26</span></li>
+          </ul>
         </div>
 
-        <div class="hero-photo-wrap">
-          <div class="hud-ring outer-ring"></div>
-          <div class="hud-ring inner-ring"></div>
-          <div class="photo-frame">
-            <img
-              src="https://avatars.githubusercontent.com/u/206680524?v=4"
-              alt="Md. Yeasin Hasan Sunny"
-              class="hero-photo"
-              id="profile-photo"
-              crossorigin="anonymous"
-            >
-            <div class="scanline"></div>
+        <figure class="stage" id="stage" data-reveal>
+          <div class="stage-tilt" id="stage-tilt">
+            <div class="panel" aria-hidden="true">
+              <span class="brace brace-open" data-depth="-14">{</span>
+              <span class="brace brace-close" data-depth="-14">}</span>
+              <span class="scan" aria-hidden="true"></span>
+            </div>
+            <img class="portrait" src="./assets/portrait.webp" width="820" height="1164" alt="Md. Yeasin Hasan Sunny in a navy blazer and white shirt, wearing glasses" fetchpriority="high" data-depth="8">
+            <span class="corner c-tl" aria-hidden="true"></span>
+            <span class="corner c-tr" aria-hidden="true"></span>
+            <span class="corner c-bl" aria-hidden="true"></span>
+            <span class="corner c-br" aria-hidden="true"></span>
+          </div>
+          <ul class="chips" aria-hidden="true">
+            <li class="chip-float f1" data-depth="26"><span class="t-kw">&lt;</span>C++<span class="t-kw">/&gt;</span></li>
+            <li class="chip-float f2" data-depth="34"><span class="t-num">120+</span> solved</li>
+            <li class="chip-float f3" data-depth="22"><span class="t-fn">java</span>.oop()</li>
+            <li class="chip-float f4" data-depth="30"><span class="t-str">ESP32</span> online</li>
+          </ul>
+        </figure>
+
+        <div class="term" id="term" role="region" aria-label="Interactive terminal" data-reveal>
+          <div class="term-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">sunny@uiu: ~</span>
+            <span class="term-hint">type <kbd>help</kbd></span>
+          </div>
+          <div class="term-body" id="term-body">
+            <div class="term-out" id="term-out" aria-live="polite"></div>
+            <form class="term-line" id="term-form" autocomplete="off">
+              <label for="term-input" class="prompt"><span class="p-user">sunny@uiu</span><span class="p-sep">:</span><span class="p-path">~</span><span class="p-sign">$</span></label>
+              <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Terminal command">
+            </form>
           </div>
         </div>
       </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll to about">
+        <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+        <span class="scroll-text">scroll</span>
+      </a>
     </section>
 
-    <section id="about" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">// 01. IDENTITY_LOG</span>
-          <h2 class="section-title">About Me</h2>
-        </div>
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-label="Technologies I use">
+      <div class="marquee-row">
+        <ul class="marquee-track">
+          <li>C</li><li>C++</li><li>Java</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>DaisyUI</li><li>REST APIs</li><li>Git</li><li>Figma</li><li>Arduino</li><li>ESP32</li>
+        </ul>
+      </div>
+      <div class="marquee-row reverse" aria-hidden="true">
+        <ul class="marquee-track">
+          <li>problem solving</li><li>teaching</li><li>responsive design</li><li>DOM</li><li>async/await</li><li>network security</li><li>Python</li><li>React</li><li>FastAPI</li><li>IEEE</li><li>Codeforces</li><li>LeetCode</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <h2 class="dir" data-scramble-on-view>about<span>/</span></h2>
         <div class="about-grid">
-          <div class="about-card">
-            <p>
-              I'm <strong>Md. Yeasin Hasan Sunny</strong>, a passionate student and developer based in
-              <strong>Dhaka, Bangladesh</strong>. I love building things on the web and turning ideas into
-              real projects.
+          <div class="about-text">
+            <p data-reveal>
+              I'm a Computer Science and Engineering student at <strong>United International University</strong> in Dhaka.
+              Most days I'm building interfaces with HTML, CSS, JavaScript and Tailwind, or working through
+              algorithm problems in C and Java.
             </p>
-            <p>
-              Currently pursuing my studies at <strong>United International University (UIU)</strong>, I spend
-              my time coding, learning new technologies, and pushing myself to grow every day.
+            <p data-reveal>
+              I also teach. At <strong>Learnica</strong> I've taught structured programming and OOP to more than 20 learners,
+              and written over 100 exercises that build debugging habits, not just syntax.
             </p>
+            <p data-reveal>
+              Outside the browser I program Arduino and ESP32 boards, study network security through Cisco's
+              cybersecurity track, and help run things at the IEEE UIU Student Branch. Next up: Python, React,
+              FastAPI and backend systems.
+            </p>
+            <blockquote class="motto" data-reveal>
+              <span class="t-cm">// motto</span>
+              <p>"Never learnt to get stuck. Fought, conquered and achieved."</p>
+            </blockquote>
           </div>
-          <div class="about-info">
-            <div class="info-item">
-              <span class="info-label">Name</span>
-              <span class="info-value">Md. Yeasin Hasan Sunny</span>
+
+          <figure class="code" data-reveal data-tilt aria-label="Profile summary written as JavaScript">
+            <figcaption class="code-tab"><span class="tab-dot" aria-hidden="true"></span>sunny.js<span class="code-run" id="code-run">compiled</span></figcaption>
+<pre><code><span class="kw">const</span> <span class="fn">sunny</span> = {
+  <span class="key">role</span>: <span class="str">"CSE undergrad, front-end dev"</span>,
+  <span class="key">based</span>: <span class="str">"Dhaka, Bangladesh"</span>,
+  <span class="key">studying</span>: <span class="str">"B.Sc. CSE @ UIU"</span>,
+  <span class="key">teaching</span>: [<span class="str">"C"</span>, <span class="str">"Java OOP"</span>],
+  <span class="key">problemsSolved</span>: <span class="num">120</span>, <span class="cm">// Codeforces + LeetCode</span>
+  <span class="key">publicRepos</span>: <span class="num" data-stat="repos">26</span>, <span class="cm">// live from GitHub</span>
+  <span class="key">followers</span>: <span class="num" data-stat="followers">10</span>,
+  <span class="key">award</span>: <span class="str">"IEEE UIU SB Member of the Year 2026"</span>,
+  <span class="key">learning</span>: [<span class="str">"Python"</span>, <span class="str">"React"</span>, <span class="str">"FastAPI"</span>],
+  <span class="key">stuck</span>: <span class="kw">false</span>,
+};</code></pre>
+          </figure>
+        </div>
+
+        <ul class="stats">
+          <li class="stat" data-reveal>
+            <span class="stat-num"><span data-count="120">120</span><span class="t-kw">+</span></span>
+            <span class="stat-label">problems solved on Codeforces and LeetCode</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat-num"><span data-count="20">20</span><span class="t-kw">+</span></span>
+            <span class="stat-label">learners taught C and Java</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat-num"><span data-count="100">100</span><span class="t-kw">+</span></span>
+            <span class="stat-label">coding exercises written</span>
+          </li>
+          <li class="stat" data-reveal>
+            <span class="stat-num"><span data-count="26" data-stat="repos">26</span></span>
+            <span class="stat-label">public repositories, live from GitHub</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="section" id="journey">
+      <div class="wrap">
+        <h2 class="dir" data-scramble-on-view>journey<span>/</span></h2>
+        <p class="section-note" data-reveal>Work, competitions, awards and school, newest first. The branch fills in as you scroll.</p>
+
+        <ol class="log" id="log">
+          <li class="log-track" aria-hidden="true"><span id="log-fill"></span></li>
+          <li class="commit is-head" data-reveal>
+            <div class="commit-head">
+              <span class="type t-feat">work</span>
+              <h3>Course Instructor, Structured Programming</h3>
+              <span class="ref">HEAD</span>
             </div>
-            <div class="info-item">
-              <span class="info-label">Location</span>
-              <span class="info-value">Dhaka, Bangladesh</span>
+            <p class="commit-meta"><span class="where">Learnica, educational platform</span><time>Apr 2026 – present</time></p>
+            <ul class="commit-body">
+              <li>Taught 20+ learners, currently teaching 10+, in C and object-oriented Java.</li>
+              <li>Designed 100+ coding exercises and guided problem-solving sessions.</li>
+              <li>Mentor students one-on-one with feedback on logic and debugging.</li>
+            </ul>
+          </li>
+          <li class="commit" data-reveal>
+            <div class="commit-head">
+              <span class="type t-comp">compete</span>
+              <h3>Semifinalist, IEEE Hardwire &amp; AI Challenge 2026</h3>
             </div>
-            <div class="info-item">
-              <span class="info-label">University</span>
-              <span class="info-value">United International University</span>
+            <p class="commit-meta"><span class="where">R&amp;D member, UIU Thermal Nexus</span><time>Jul – Sep 2026</time></p>
+            <ul class="commit-body">
+              <li>Reached the semifinal among 12 teams, contributing research and development in a team of 16.</li>
+            </ul>
+          </li>
+          <li class="commit" data-reveal>
+            <div class="commit-head">
+              <span class="type t-award">award</span>
+              <h3>Member of the Year 2026</h3>
             </div>
-            <div class="info-item">
-              <span class="info-label">Email</span>
-              <a href="mailto:saniahmed0480@gmail.com" class="info-link">saniahmed0480@gmail.com</a>
+            <p class="commit-meta"><span class="where">IEEE UIU Student Branch</span><time>2026</time></p>
+            <ul class="commit-body">
+              <li>Recognized for dedication and contributions to the branch.</li>
+            </ul>
+          </li>
+          <li class="commit" data-reveal>
+            <div class="commit-head">
+              <span class="type t-cert">cert</span>
+              <h3>Junior Cybersecurity Analyst Career Path</h3>
             </div>
-            <div class="info-item">
-              <span class="info-label">GitHub</span>
-              <a href="https://github.com/im-ajax" target="_blank" rel="noopener noreferrer" class="info-link">@im-ajax</a>
+            <p class="commit-meta"><span class="where">Cisco Networking Academy</span><time>Jun 2026</time></p>
+            <ul class="commit-body">
+              <li>Network security, risk assessment and incident response. Also completed Introduction to Cybersecurity.</li>
+            </ul>
+          </li>
+          <li class="commit" data-reveal>
+            <div class="commit-head">
+              <span class="type t-cert">cert</span>
+              <h3>Design System Thinking with AI, Certificate of Excellence</h3>
             </div>
-            <div class="info-item">
-              <span class="info-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/md-yeasin-hasan-sunny2006/" target="_blank" rel="noopener noreferrer" class="info-link">md-yeasin-hasan-sunny2006</a>
+            <p class="commit-meta"><span class="where">Grameenphone Academy</span><time>Mar 2026</time></p>
+          </li>
+          <li class="commit" data-reveal>
+            <div class="commit-head">
+              <span class="type t-edu">edu</span>
+              <h3>B.Sc. in Computer Science and Engineering</h3>
             </div>
+            <p class="commit-meta"><span class="where">United International University, Dhaka</span><time>Feb 2025 – present</time></p>
+          </li>
+          <li class="commit" data-reveal>
+            <div class="commit-head">
+              <span class="type t-edu">edu</span>
+              <h3>Higher Secondary Certificate, GPA 4.43</h3>
+            </div>
+            <p class="commit-meta"><span class="where">Shyampur Govt. Model High School and College</span><time>2023 – 2024</time></p>
+          </li>
+          <li class="commit is-root" data-reveal>
+            <div class="commit-head">
+              <span class="type t-edu">edu</span>
+              <h3>Secondary School Certificate (Science), GPA 4.94</h3>
+            </div>
+            <p class="commit-meta"><span class="where">Bangladesh Bank Adarsha High School</span><time>2021 – 2022</time></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <h2 class="dir" data-scramble-on-view>projects<span>/</span></h2>
+        <div class="filter-row">
+          <p class="section-note" data-reveal>Selected work. Stars and live demo links load from GitHub.</p>
+          <div class="filters" role="group" aria-label="Filter projects by technology" data-reveal>
+            <span class="filter-pill" id="filter-pill" aria-hidden="true"></span>
+            <button class="chip is-on" data-filter="all" aria-pressed="true">all <sup data-filter-count="all"></sup></button>
+            <button class="chip" data-filter="js" aria-pressed="false">javascript <sup data-filter-count="js"></sup></button>
+            <button class="chip" data-filter="api" aria-pressed="false">api <sup data-filter-count="api"></sup></button>
+            <button class="chip" data-filter="tailwind" aria-pressed="false">tailwind <sup data-filter-count="tailwind"></sup></button>
+            <button class="chip" data-filter="css" aria-pressed="false">html/css <sup data-filter-count="css"></sup></button>
+            <button class="chip" data-filter="hw" aria-pressed="false">electronics <sup data-filter-count="hw"></sup></button>
+          </div>
+        </div>
+
+        <div class="featured">
+          <article class="proj proj-lg" data-repo="LabFlow" data-tags="js tailwind" data-tilt data-reveal>
+            <div class="proj-glow" aria-hidden="true"></div>
+            <div class="proj-top">
+              <span class="proj-idx" aria-hidden="true">01</span>
+              <time>Oct – Nov 2026</time>
+            </div>
+            <h3><a href="https://github.com/im-ajax/LabFlow" target="_blank" rel="noopener noreferrer">LabFlow</a></h3>
+            <p>A responsive web app with five pages and features, built with Tailwind and plain JavaScript, deployed and open-sourced.</p>
+            <ul class="stack"><li>html</li><li>tailwind</li><li>javascript</li></ul>
+            <div class="proj-links"><a href="https://github.com/im-ajax/LabFlow" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </article>
+
+          <article class="proj proj-lg" data-repo="Project-English-Janala" data-tags="js api tailwind" data-tilt data-reveal>
+            <div class="proj-glow" aria-hidden="true"></div>
+            <div class="proj-top">
+              <span class="proj-idx" aria-hidden="true">02</span>
+              <time>Oct – Nov 2026</time>
+            </div>
+            <h3><a href="https://github.com/im-ajax/Project-English-Janala" target="_blank" rel="noopener noreferrer">English Janala</a></h3>
+            <p>An English-learning platform with 7 lesson levels and 30+ words, pulling lessons and vocabulary from 3 REST endpoints with async/await. No page reloads.</p>
+            <ul class="stack"><li>rest api</li><li>fetch</li><li>tailwind</li><li>daisyui</li></ul>
+            <div class="proj-links"><a href="https://github.com/im-ajax/Project-English-Janala" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </article>
+
+          <article class="proj proj-lg" data-repo="GitHub-Issue-Tracker" data-tags="js api css" data-tilt data-reveal>
+            <div class="proj-glow" aria-hidden="true"></div>
+            <div class="proj-top">
+              <span class="proj-idx" aria-hidden="true">03</span>
+              <time>Oct – Nov 2026</time>
+            </div>
+            <h3><a href="https://github.com/im-ajax/GitHub-Issue-Tracker" target="_blank" rel="noopener noreferrer">GitHub Issue Tracker</a></h3>
+            <p>Loads and displays 100+ issues from an API so you can organize and monitor them in one place.</p>
+            <ul class="stack"><li>javascript</li><li>dom</li><li>api</li></ul>
+            <div class="proj-links"><a href="https://github.com/im-ajax/GitHub-Issue-Tracker" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </article>
+        </div>
+
+        <ul class="proj-list">
+          <li class="proj proj-row" data-repo="Job-Tracker" data-tags="js tailwind" data-reveal>
+            <h3><a href="https://github.com/im-ajax/Job-Tracker" target="_blank" rel="noopener noreferrer">Job Tracker</a></h3>
+            <p>Manage 100+ job applications with DOM manipulation and event handling.</p>
+            <ul class="stack"><li>javascript</li><li>tailwind</li><li>daisyui</li></ul>
+            <time>Aug – Sep 2026</time>
+            <div class="proj-links"><a href="https://github.com/im-ajax/Job-Tracker" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </li>
+          <li class="proj proj-row" data-repo="Payoo-Mobile-Banking-App" data-tags="js css" data-reveal>
+            <h3><a href="https://github.com/im-ajax/Payoo-Mobile-Banking-App" target="_blank" rel="noopener noreferrer">Payoo Mobile Banking</a></h3>
+            <p>A mobile-banking interface simulating 6 core operations.</p>
+            <ul class="stack"><li>javascript</li><li>events</li><li>css</li></ul>
+            <time>Jun – Jul 2026</time>
+            <div class="proj-links"><a href="https://github.com/im-ajax/Payoo-Mobile-Banking-App" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </li>
+          <li class="proj proj-row" data-repo="Electronic-Projects" data-tags="hw" data-reveal>
+            <h3><a href="https://github.com/im-ajax/Electronic-Projects" target="_blank" rel="noopener noreferrer">Electronic Projects</a></h3>
+            <p>Four documented hands-on circuits and experiments, from principle to working build.</p>
+            <ul class="stack"><li>electronics</li><li>docs</li></ul>
+            <time>Sep – Oct 2026</time>
+            <div class="proj-links"><a href="https://github.com/im-ajax/Electronic-Projects" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </li>
+          <li class="proj proj-row" data-repo="TechWave-Website" data-tags="tailwind css" data-reveal>
+            <h3><a href="https://github.com/im-ajax/TechWave-Website" target="_blank" rel="noopener noreferrer">TechWave</a></h3>
+            <p>A music-themed site built utility-first with Tailwind.</p>
+            <ul class="stack"><li>html</li><li>tailwind</li></ul>
+            <time>Aug – Sep 2026</time>
+            <div class="proj-links"><a href="https://github.com/im-ajax/TechWave-Website" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </li>
+          <li class="proj proj-row" data-repo="Tea-House-Project" data-tags="css" data-reveal>
+            <h3><a href="https://github.com/im-ajax/Tea-House-Project" target="_blank" rel="noopener noreferrer">Tea House</a></h3>
+            <p>A tea-house website, responsive from phone to desktop.</p>
+            <ul class="stack"><li>html</li><li>css</li></ul>
+            <time>Aug – Sep 2026</time>
+            <div class="proj-links"><a href="https://github.com/im-ajax/Tea-House-Project" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </li>
+          <li class="proj proj-row" data-repo="G3-Architects-Projects" data-tags="css" data-reveal>
+            <h3><a href="https://github.com/im-ajax/G3-Architects-Projects" target="_blank" rel="noopener noreferrer">G3 Architects</a></h3>
+            <p>A fully responsive architecture studio site in HTML5 and CSS3.</p>
+            <ul class="stack"><li>html</li><li>css</li></ul>
+            <time>Aug – Sep 2026</time>
+            <div class="proj-links"><a href="https://github.com/im-ajax/G3-Architects-Projects" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </li>
+          <li class="proj proj-row" data-repo="Travel-Website" data-tags="css" data-reveal>
+            <h3><a href="https://github.com/im-ajax/Travel-Website" target="_blank" rel="noopener noreferrer">Travel Website</a></h3>
+            <p>A travel landing site with a smooth browsing layout across devices.</p>
+            <ul class="stack"><li>html</li><li>css</li></ul>
+            <time>Aug – Sep 2026</time>
+            <div class="proj-links"><a href="https://github.com/im-ajax/Travel-Website" target="_blank" rel="noopener noreferrer">Source</a></div>
+          </li>
+        </ul>
+        <p class="empty hidden" id="proj-empty">Nothing here for that filter yet. Pick another tag or choose all.</p>
+      </div>
+    </section>
+
+    <!-- ================= GITHUB LIVE ================= -->
+    <section class="section" id="github">
+      <div class="wrap">
+        <h2 class="dir" data-scramble-on-view>github<span>/</span></h2>
+        <p class="section-note" data-reveal><span class="live-dot" aria-hidden="true"></span>Live from <a href="https://github.com/im-ajax" target="_blank" rel="noopener noreferrer">github.com/im-ajax</a>. Updates every time the page loads.</p>
+
+        <div class="gh-grid">
+          <div class="gh-card gh-numbers" data-reveal data-tilt>
+            <h3 class="gh-title">Overview</h3>
+            <dl class="gh-stats">
+              <div><dt>public repos</dt><dd data-count="26" data-stat="repos">26</dd></div>
+              <div><dt>stars earned</dt><dd data-count="0" data-stat="stars">0</dd></div>
+              <div><dt>followers</dt><dd data-count="10" data-stat="followers">10</dd></div>
+              <div><dt>top language</dt><dd class="gh-top" data-stat="toplang">JavaScript</dd></div>
+            </dl>
+            <h3 class="gh-title">Languages by repository</h3>
+            <div class="lang-bar" id="lang-bar" role="img" aria-label="Language breakdown loading"></div>
+            <ul class="lang-legend" id="lang-legend"></ul>
+          </div>
+
+          <div class="gh-card gh-activity" data-reveal>
+            <h3 class="gh-title">Recent activity</h3>
+            <ol class="activity" id="activity">
+              <li class="activity-skel"></li><li class="activity-skel"></li><li class="activity-skel"></li><li class="activity-skel"></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="more" id="more-repos" hidden>
+          <h3 class="gh-title">Recently pushed repositories</h3>
+          <ul class="more-list" id="more-list"></ul>
+        </div>
+
+        <a class="btn btn-ghost all-repos" data-magnetic href="https://github.com/im-ajax?tab=repositories" target="_blank" rel="noopener noreferrer"><span>Browse all repositories</span></a>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <h2 class="dir" data-scramble-on-view>skills<span>/</span></h2>
+        <p class="section-note" data-reveal>Highlighted skills are clickable: they jump to the projects that use them.</p>
+        <div class="skills-grid">
+          <div class="skill-group" data-reveal>
+            <h3><span class="sg-icon" aria-hidden="true">{ }</span>Languages</h3>
+            <ul><li>C</li><li>C++</li><li>Java</li><li><button class="skill-link" data-skill-filter="js">JavaScript (ES6+)</button></li></ul>
+          </div>
+          <div class="skill-group" data-reveal>
+            <h3><span class="sg-icon" aria-hidden="true">&lt;/&gt;</span>Web</h3>
+            <ul>
+              <li><button class="skill-link" data-skill-filter="css">HTML5</button></li>
+              <li><button class="skill-link" data-skill-filter="css">CSS3</button></li>
+              <li><button class="skill-link" data-skill-filter="tailwind">Tailwind CSS</button></li>
+              <li><button class="skill-link" data-skill-filter="tailwind">DaisyUI</button></li>
+              <li><button class="skill-link" data-skill-filter="api">REST and Fetch API</button></li>
+              <li><button class="skill-link" data-skill-filter="api">async/await</button></li>
+              <li><button class="skill-link" data-skill-filter="js">DOM manipulation</button></li>
+              <li><button class="skill-link" data-skill-filter="css">Responsive design</button></li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal>
+            <h3><span class="sg-icon" aria-hidden="true">⚡</span>Electronics</h3>
+            <ul>
+              <li><button class="skill-link" data-skill-filter="hw">Arduino</button></li>
+              <li><button class="skill-link" data-skill-filter="hw">ESP32</button></li>
+              <li>C/C++ on microcontrollers</li>
+              <li><button class="skill-link" data-skill-filter="hw">Circuit fundamentals</button></li>
+            </ul>
+          </div>
+          <div class="skill-group" data-reveal>
+            <h3><span class="sg-icon" aria-hidden="true">#</span>Security</h3>
+            <ul><li>Network and systems security</li><li>Vulnerability and risk assessment</li><li>Incident response</li></ul>
+          </div>
+          <div class="skill-group" data-reveal>
+            <h3><span class="sg-icon" aria-hidden="true">~</span>Tools</h3>
+            <ul><li>Git and GitHub</li><li>Figma</li><li>Adobe Photoshop</li></ul>
+          </div>
+          <div class="skill-group is-learning" data-reveal>
+            <h3><span class="sg-icon" aria-hidden="true">…</span>Learning now</h3>
+            <ul><li>Python</li><li>React</li><li>FastAPI</li><li>Backend systems</li></ul>
+          </div>
+        </div>
+
+        <div class="cp" data-reveal>
+          <div class="cp-text">
+            <h3>Problem solving</h3>
+            <p>120+ problems solved across Codeforces and LeetCode, mostly in C, C++ and Java.</p>
+          </div>
+          <div class="cp-links">
+            <a class="cp-card" data-tilt href="https://codeforces.com/profile/saniahmed0480" target="_blank" rel="noopener noreferrer">
+              <span class="cp-site">Codeforces</span>
+              <span class="cp-handle">saniahmed0480</span>
+              <span class="cp-stat" id="cf-stat"></span>
+            </a>
+            <a class="cp-card" data-tilt href="https://leetcode.com/u/aByssFanG/" target="_blank" rel="noopener noreferrer">
+              <span class="cp-site">LeetCode</span>
+              <span class="cp-handle">aByssFanG</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="education" class="section section-alt reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">// 02. ACADEMIC_NODE</span>
-          <h2 class="section-title">Education</h2>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content">
-              <span class="timeline-badge">ACTIVE // CURRENT</span>
-              <h3>United International University</h3>
-              <p class="timeline-sub">Dhaka, Bangladesh</p>
-              <p>Building a strong foundation in computer science and software development while working on personal and academic projects.</p>
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <h2 class="dir" data-scramble-on-view>contact<span>/</span></h2>
+        <div class="contact-grid">
+          <div class="contact-main">
+            <p class="contact-lede" data-reveal>Want to build something, need a hand with a project, or want to talk about C, Java or the web? Email is the fastest way to reach me.</p>
+            <div class="mail-row" data-reveal>
+              <a class="mail" href="mailto:saniahmed0480@gmail.com">saniahmed0480@gmail.com</a>
+              <button class="btn btn-ghost copy-btn" data-magnetic id="copy-btn" type="button" data-email="saniahmed0480@gmail.com"><span>Copy email</span></button>
             </div>
+            <p class="local-time" data-reveal><span class="live-dot" aria-hidden="true"></span>It's <span data-clock>--:--</span> in Dhaka right now (GMT+6).</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="skills" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">// 03. TECH_ARSENAL</span>
-          <h2 class="section-title">Skills</h2>
-          <p class="section-subtitle">Languages and tools I work with</p>
-        </div>
-        <div class="tech-grid">
-          <div class="tech-card" style="--delay: 0s; --color: #a8b9cc;">
-            <div class="tech-icon-wrap">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C logo" crossorigin="anonymous">
+          <form class="compose" id="compose" novalidate data-reveal>
+            <div class="compose-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>new_message.txt</span>
             </div>
-            <span class="tech-name">C</span>
-          </div>
-          <div class="tech-card" style="--delay: 0.1s; --color: #00599c;">
-            <div class="tech-icon-wrap">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++ logo" crossorigin="anonymous">
+            <div class="field">
+              <input id="c-name" name="name" type="text" placeholder=" " autocomplete="name" required>
+              <label for="c-name">Your name</label>
+              <span class="field-err" aria-live="polite"></span>
             </div>
-            <span class="tech-name">C++</span>
-          </div>
-          <div class="tech-card" style="--delay: 0.2s; --color: #e34f26;">
-            <div class="tech-icon-wrap">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML logo" crossorigin="anonymous">
+            <div class="field">
+              <input id="c-email" name="email" type="email" placeholder=" " autocomplete="email" required>
+              <label for="c-email">Your email</label>
+              <span class="field-err" aria-live="polite"></span>
             </div>
-            <span class="tech-name">HTML</span>
-          </div>
-          <div class="tech-card" style="--delay: 0.3s; --color: #1572b6;">
-            <div class="tech-icon-wrap">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS logo" crossorigin="anonymous">
+            <div class="field">
+              <textarea id="c-msg" name="message" rows="4" placeholder=" " maxlength="1000" required></textarea>
+              <label for="c-msg">Message</label>
+              <span class="field-err" aria-live="polite"></span>
+              <span class="field-count" id="c-count">0 / 1000</span>
             </div>
-            <span class="tech-name">CSS</span>
-          </div>
-          <div class="tech-card" style="--delay: 0.4s; --color: #f7df1e;">
-            <div class="tech-icon-wrap">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript logo" crossorigin="anonymous">
-            </div>
-            <span class="tech-name">JavaScript</span>
-          </div>
-          <div class="tech-card" style="--delay: 0.5s; --color: #007396;">
-            <div class="tech-icon-wrap">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java logo" crossorigin="anonymous">
-            </div>
-            <span class="tech-name">Java</span>
-          </div>
-          <div class="tech-card" style="--delay: 0.6s; --color: #06b6d4;">
-            <div class="tech-icon-wrap">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS logo" crossorigin="anonymous">
-            </div>
-            <span class="tech-name">Tailwind</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section section-alt reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">// 04. REPOSITORIES</span>
-          <h2 class="section-title">Projects</h2>
-          <p class="section-subtitle">A selection of my work from GitHub</p>
-        </div>
-        <div id="projects-grid" class="projects-grid">
-          <div class="loading">Initializing GitHub data stream...</div>
-        </div>
-        <div class="projects-footer">
-          <a href="https://github.com/im-ajax?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-            Access All Repositories →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="section reveal">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">// 05. TRANSMIT_SIGNAL</span>
-          <h2 class="section-title">Get In Touch</h2>
-          <p class="section-subtitle">Have a question or want to collaborate? Send me a message.</p>
-        </div>
-        <div class="contact-wrapper">
-          <form id="contact-form" class="contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Your Name *</label>
-                <input type="text" id="name" name="name" placeholder="Enter identifier..." required>
-                <span class="error-msg"></span>
-              </div>
-              <div class="form-group">
-                <label for="email">Your Email *</label>
-                <input type="email" id="email" name="email" placeholder="user@domain.com" required>
-                <span class="error-msg"></span>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="message">Message *</label>
-              <textarea id="message" name="message" rows="5" required placeholder="Type your transmission here..."></textarea>
-              <span class="error-msg"></span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">Transmit Message</button>
+            <button class="btn btn-solid btn-full" type="submit"><span>Open in my email app</span></button>
+            <p class="compose-note">This opens your email app with the message filled in. Nothing is sent until you press send there.</p>
           </form>
-          <div id="contact-success" class="contact-success hidden">
-            <span class="success-icon">⚡</span>
-            <h3>Transmission Ready!</h3>
-            <p>Your email client will open with your message. Thanks for reaching out!</p>
-          </div>
         </div>
 
-        <div class="contact-info">
-          <a href="mailto:saniahmed0480@gmail.com" class="contact-chip email">
-            <span class="chip-icon">✉️</span>
-            saniahmed0480@gmail.com
-          </a>
-        </div>
-
-        <div class="social-links">
-          <a href="https://github.com/im-ajax" target="_blank" rel="noopener noreferrer" class="social-btn github" title="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-          <a href="https://www.linkedin.com/in/md-yeasin-hasan-sunny2006/" target="_blank" rel="noopener noreferrer" class="social-btn linkedin" title="LinkedIn">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 114.127 0 2.063 2.063 0 01-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            LinkedIn
-          </a>
-          <a href="https://www.facebook.com/none.3030/" target="_blank" rel="noopener noreferrer" class="social-btn facebook" title="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            Facebook
-          </a>
-          <a href="https://www.instagram.com/_iam_sunnu_/" target="_blank" rel="noopener noreferrer" class="social-btn instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            Instagram
-          </a>
-          <a href="mailto:saniahmed0480@gmail.com" class="social-btn gmail" title="Email">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-            Gmail
-          </a>
-        </div>
+        <ul class="socials" data-reveal>
+          <li><a href="https://github.com/im-ajax" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>@im-ajax</small></a></li>
+          <li><a href="https://www.linkedin.com/in/md-yeasin-hasan-sunny2006/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>md-yeasin-hasan-sunny2006</small></a></li>
+          <li><a href="https://codeforces.com/profile/saniahmed0480" target="_blank" rel="noopener noreferrer"><span>Codeforces</span><small>saniahmed0480</small></a></li>
+          <li><a href="https://leetcode.com/u/aByssFanG/" target="_blank" rel="noopener noreferrer"><span>LeetCode</span><small>aByssFanG</small></a></li>
+          <li><a href="https://www.facebook.com/none.3030/" target="_blank" rel="noopener noreferrer"><span>Facebook</span><small>none.3030</small></a></li>
+          <li><a href="https://www.instagram.com/_iam_sunnu_/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><small>_iam_sunnu_</small></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Md. Yeasin Hasan Sunny. Engineered with HTML, CSS &amp; JavaScript.</p>
+    <div class="wrap footer-inner">
+      <p>© 2026 Md. Yeasin Hasan Sunny</p>
+      <p class="footer-cmd"><span class="cm">// hand-written HTML, CSS and JavaScript. No frameworks.</span></p>
+      <p class="footer-hint">Press <kbd data-kbar-hint>Ctrl K</kbd> to search, or <kbd>/</kbd> for the terminal</p>
     </div>
   </footer>
 
+  <!-- Back to top with scroll ring -->
+  <a class="to-top" id="to-top" href="#top" aria-label="Back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <circle class="ring-bg" cx="20" cy="20" r="17"/>
+      <circle class="ring" id="to-top-ring" cx="20" cy="20" r="17"/>
+      <path class="arrow" d="M20 26V14M14.5 19.5L20 14l5.5 5.5"/>
+    </svg>
+  </a>
+
+  <!-- Command palette -->
+  <div class="kbar" id="kbar" hidden>
+    <div class="kbar-backdrop" data-kbar-close></div>
+    <div class="kbar-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="kbar-input-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input id="kbar-input" type="text" placeholder="Search sections, projects, links, actions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kbar-list" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="kbar-list" id="kbar-list" role="listbox"></ul>
+      <div class="kbar-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
   <script src="./script.js"></script>
+  <script src="./fx.js"></script>
 </body>
 </html>
